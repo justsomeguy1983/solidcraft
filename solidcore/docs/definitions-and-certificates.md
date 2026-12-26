@@ -350,7 +350,9 @@ finished proof is kept as an answer, never a refusal or a cancel; that a net's p
 and did not prove it is kept apart, so the same net is refused again without running it. Writing a
 body to its record keeps its faces' certificates there too (`face_definition`): every blend face of a body is certified (§7 inv. 1) and
 its record rebuilds bit for bit (inv. 9), so a record a kernel wrote is read back without proving
-its blends again. An exact round and an offset sheet's net are kept the same way, the offset's bound
+its blends again. A body's arrays weigh every point, so a net made without weights, as a chamfer's is,
+is read back with weights of 1: it finds its proof only where that was made with room (every span
+from its own pieces, none at the last level), and is proved again otherwise. An exact round and an offset sheet's net are kept the same way, the offset's bound
 proved once for its writer and its reader.
 
 ### 4.6 Worked example: a patch on a sphere
@@ -539,6 +541,11 @@ An extension that cannot be made exactly is refused with `SolidError::ExtendRefu
 a side's edge row is proved one ellipse's arc (each piece on it to the rounding of the affine map
 that takes it to the unit circle), the extension stops at the turn that row leaves open, naming the
 length across there. A row not proved so goes on as before.
+A sheet trimmed within a closed cylinder has no turn left open in its surface, so its limit comes
+from its own boundary: `trim_extend::turn` reads the arc from the edge moved to the first ruling of
+the sheet it would meet, before anything is built, and only where that arc is certain.
+It stops 21 of the body's tolerances short of that ruling: nearer than 20, ten times the tolerance a
+record of the body holds, sewing the sheet's faces again joins the two edges.
 A curve's proportional extension (§6.7) refuses with `LengthNotMet`, naming no distance: the
 growth asked was not bracketed or found, or its certified enclosure is not within 1e-7 d of d.
 
@@ -588,6 +595,11 @@ its own net (a B-spline on the plane's parameters), as cones, spheres and tori a
 face's trims still land on it. `extended_sides` widens a plane as a plane, keeping its kind for a
 caller that intersects with it. The offset executive takes the keeping form with `Ruled`
 (`offset/offset_executive/p1.rs`, `get_create_extended_surface`).
+
+A torus so extended is a B-spline with no torus label: its parameters past the source's box are not
+a torus's. `TorusForm` (`surface/extend/analytic.rs`) reads the torus off such a form, proved on its
+net by `lies_on`, and extends it again from the torus's own data, round its tube up to all that it
+leaves open. A second Offset Face or Transform Face carries the wall on this way.
 
 ### 6.6 The derived reach
 
